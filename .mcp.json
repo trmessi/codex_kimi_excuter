@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kimi_executor": {
+      "command": "python",
+      "args": [
+        "./mcp/kimi_executor_server.py"
+      ],
+      "env": {
+        "KIMI_CLI_COMMAND": "kimi"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "codex-kimi-executor-plugin",
+  "version": "0.1.0+codex.20260625043312",
+  "description": "Delegate implementation tasks to Kimi Code while Codex keeps planning, review, acceptance, and fallback control.",
+  "author": {
+    "name": "BAIYANG AI"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "kimi",
+    "mcp",
+    "executor",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Kimi Executor",
+    "shortDescription": "Use Kimi Code as a Codex-controlled implementation worker.",
+    "longDescription": "A Codex plugin that defines a supervisor workflow, task-card contract, MCP tools, and fallback policy for delegating implementation to Kimi Code while Codex owns planning, review, tests, and acceptance.",
+    "developerName": "BAIYANG AI",
+    "category": "Productivity",
+    "capabilities": [
+      "Write",
+      "Automation"
+    ],
+    "defaultPrompt": [
+      "Use kimi-executor for this implementation.",
+      "Plan and review in Codex, execute with Kimi.",
+      "Fallback to Codex if Kimi fails."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

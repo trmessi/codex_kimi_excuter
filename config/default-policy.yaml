@@ -1,0 +1,64 @@
+execution_policy:
+  policy_version: "2026-06-24.1"
+  default_executor: kimi
+  planner: codex
+  reviewer: codex
+  fallback_executor: codex
+
+  kimi:
+    max_attempts: 2
+    timeout_minutes: 30
+    require_task_card: true
+    allow_scope_expansion: false
+
+  commands:
+    require_confirmation_for_unlisted: true
+    require_confirmation_for_dependency_changes: true
+    allowed_prefixes:
+      - ["git", "status"]
+      - ["git", "diff"]
+      - ["git", "show"]
+      - ["git", "rev-parse"]
+      - ["python", "-m", "pytest"]
+      - ["pytest"]
+      - ["npm", "test"]
+      - ["npm", "run", "test"]
+      - ["npm", "run", "lint"]
+      - ["npm", "run", "build"]
+    denied_programs:
+      - rm
+      - rmdir
+      - del
+      - erase
+      - move
+      - mv
+      - chmod
+      - chown
+      - curl
+      - wget
+      - ssh
+      - scp
+      - pip
+      - npm
+      - pnpm
+      - yarn
+
+  review:
+    require_git_diff: true
+    require_test_log: true
+    reject_unrelated_changes: true
+    reject_without_actual_diff: true
+    reject_scope_violation: true
+    reject_missing_acceptance_evidence: true
+
+  fallback:
+    enabled: true
+    trigger_on_test_failure: true
+    trigger_on_scope_violation: true
+    trigger_on_timeout: true
+
+  cache:
+    enabled: true
+
+  confirmation:
+    return_required: true
